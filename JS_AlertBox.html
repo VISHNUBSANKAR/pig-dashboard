@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Pig Dashboard</title>
+<script>
+  function playPigSound() {
+      const audio = new Audio("pig_sound.mp3"); 
+      audio.play();
+      alert("Oink! Oink! 🐷");
+    }
+</script>
+<style>
+  body {
+    font-family: "Comic Sans MS", sans-serif;
+    background-color: #fff5f7;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  header {
+    background-color: #ffb6c1;
+    padding: 20px;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .container {
+    margin: 30px auto;
+    width: 90%;
+    max-width: 800px;
+  }
+
+  .section {
+    background-color: #ffe4e1;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    color: #ff69b4;
+  }
+
+  .fun-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  .card {
+    background-color: #fff;
+    width: 150px;
+    margin: 10px;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+    background-color: #ffefef;
+  }
+
+  .sound-btn {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .sound-btn:hover {
+    background-color: #ff85c1;
+  }
+
+  footer {
+    background-color: #ffb6c1;
+    padding: 15px;
+    margin-top: 20px;
+    color: white;
+    font-size: 14px;
+  }
+
+  /* Scrolling pigs */
+  marquee {
+    margin-top: 10px;
+  }
+
+  .scrolling-pig {
+    width: 120px;
+  }
+</style>
+</head>
+<body>
+
+<header>🐷 Welcome to Pig World! 🐷</header>
+
+<!-- 🐷 Two scrolling pigs going opposite directions -->
+<marquee behavior="alternate" scrollamount="10" direction="right">
+  <img src="data:image/png;base64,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" 
+       alt="Pig walking right" class="scrolling-pig">
+</marquee>
+
+<marquee behavior="alternate" scrollamount="8" direction="left">
+  <img src="data:image/png;base64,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" 
+       alt="Pig walking left" class="scrolling-pig" style="transform: scaleX(-1);">
+</marquee>
+
+<marquee behavior="alternate" direction="right">
+    🐖 🐷 🐽 🐖 🐷 🐽 🐖 🐷 🐽 🐖 🐷 🐽
+  </marquee>
+
+<div class="container">
+  <div class="section">
+    <h2>About Pigs</h2>
+    <p>Pigs are smart and friendly farm animals. They love to roll in the mud to stay cool!</p>
+  </div>
+
+  <div class="section">
+    <h2>Fun Facts</h2>
+    <div class="fun-facts">
+      <div class="card">🐖 Pigs can recognize their names!</div>
+      <div class="card">🌾 They eat fruits, veggies, and grains.</div>
+      <div class="card">💤 Pigs love to sleep a lot!</div>
+      <div class="card">💧 Mud helps pigs stay cool!</div>
+      <div class="card">🐖 Pigs house is called "Sty"!</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>What Sound Does a Pig Make?</h2>
+    <button class="sound-btn" onclick="playPigSound()">Press to Hear!</button>
+  </div>
+</div>
+
+<footer>© 2025 Pig Learning Fun | Made for Kids by Sidhant Vishnu 😊</footer>
+
+</body>
+</html>
